@@ -18,6 +18,7 @@ API REST de tarefas feita com Node.js e Express, acompanhada de uma interface we
 - **HTML, CSS e JavaScript** sem framework no front-end, usando `fetch` para falar com a API
 - **Google Fonts** (Luckiest Guy e Fira Sans)
 - **SQLite** para guardar as tarefas, pelo módulo `node:sqlite` que já vem embutido no Node
+- **Jest** e **Supertest** nos testes automatizados
 
 
 ## Como rodar
@@ -56,6 +57,17 @@ Exemplo de corpo para `POST` e `PUT`:
 
 No `POST`, só o `titulo` é necessário. No `PUT`, o título continua obrigatório e o campo `concluida` define o novo estado. Quando o título falta ou está vazio, a API responde `400` com `{ "erro": "Adicione o título." }`. Quando o id não existe, a resposta é `404`.
 
+## Testes
+
+Os testes cobrem as cinco rotas da API. Cada uma é conferida no caminho que dá certo e na situação de erro, com 400 para título vazio e 404 para id inexistente. São nove testes no total.
+
+Para rodar:
+
+bash
+npm test
+
+Durante os testes, o projeto usa um banco SQLite em memória, que nasce vazio e some quando a execução termina. O arquivo `tarefas.db` não é tocado.
+
 ## Estrutura do projeto
 
 ```
@@ -68,21 +80,20 @@ api-tarefas/
 │   └── style.css
 ├── routes/
 │   └── tarefas.js
+├── tests/
+│   └── tarefas.test.js
+├── app.js
 ├── db.js
 └── index.js
 ```
 
-O Express serve a pasta `public` como vitrine do site, e as rotas da API ficam separadas em `routes/tarefas.js`, ligadas ao servidor com `Router`. O `db.js` abre o banco SQLite e cria a tabela de tarefas se ela ainda não existir.
+O `app.js` monta o Express: serve a pasta `public` como vitrine do site e liga as rotas de `routes/tarefas.js` com `Router`. O `index.js` só abre a porta, e o `db.js` abre o banco SQLite e cria a tabela de tarefas se ela ainda não existir. A separação entre `app.js` e `index.js` existe para que os testes usem o app sem precisar abrir uma porta.
 
 ## Decisões e limitações
 
 - **Dados em SQLite.** As tarefas ficam num arquivo de banco e continuam lá depois de reiniciar o servidor. O `concluida` é guardado como 0 ou 1 e convertido para `false` ou `true` na hora de responder.
 - **Ids que não se repetem.** O próprio banco gera cada id, então apagar uma tarefa nunca faz outra herdar o número dela.
 - **Front-end sem framework.** A escolha foi proposital, para praticar manipulação do DOM e eventos na base da linguagem.
-
-## Próximos passos
-
-- Cobrir as rotas com testes automatizados (Jest e Supertest)
 
 ## Créditos
 
