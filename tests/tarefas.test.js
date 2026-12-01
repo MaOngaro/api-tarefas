@@ -58,3 +58,21 @@ test('PUT /tarefas/:id dá 404 quando não existe', async () => {
     expect(resposta.statusCode).toBe(404)
     expect(resposta.body).toEqual({ erro: "Tarefa não encontrada." })
 })
+
+test('DELETE /tarefas/:id apaga a tarefa', async () => {
+    const criada = await request(app).post('/tarefas').send({ titulo: 'Limpar a caixinha' })
+    const id = criada.body.id
+
+    const resposta = await request(app).delete(`/tarefas/${id}`)
+    expect(resposta.statusCode).toBe(204)
+
+    const conferencia = await request(app).get(`/tarefas/${id}`)
+    expect(conferencia.statusCode).toBe(404)
+})
+
+test('DELETE /tarefas/:id dá 404 quando não existe', async () => {
+    const resposta = await request(app).delete('/tarefas/999')
+
+    expect(resposta.statusCode).toBe(404)
+    expect(resposta.body).toEqual({ erro: "ID não localizado." })
+})
