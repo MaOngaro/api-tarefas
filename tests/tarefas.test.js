@@ -22,3 +22,39 @@ test('POST /tarefas recusa título vazio', async () => {
     expect(resposta.statusCode).toBe(400)
     expect(resposta.body).toEqual({ erro: "Adicione o título." })
 })
+
+test('GET /tarefas/:id devolve a tarefa', async () => {
+    const criada = await request(app).post('/tarefas').send({ titulo: 'Varrer o chão' })
+    const id = criada.body.id
+
+    const resposta = await request(app).get(`/tarefas/${id}`)
+
+    expect(resposta.statusCode).toBe(200)
+    expect(resposta.body.titulo).toBe('Varrer o chão')
+    expect(resposta.body.concluida).toBe(false)
+})
+
+test('GET /tarefas/:id dá 404 quando não existe', async () => {
+    const resposta = await request(app).get('/tarefas/999')
+
+    expect(resposta.statusCode).toBe(404)
+    expect(resposta.body).toEqual({ erro: "Tarefa não encontrada." })
+})
+
+test('PUT /tarefas/:id atualiza a tarefa', async () => {
+    const criada = await request(app).post('/tarefas').send({ titulo: 'Regar as plantas' })
+    const id = criada.body.id
+
+    const resposta = await request(app).put(`/tarefas/${id}`).send({ titulo: 'Regar as plantas', concluida: true })
+    expect(resposta.statusCode).toBe(200)
+
+    const conferencia = await request(app).get(`/tarefas/${id}`)
+    expect(conferencia.body.concluida).toBe(true)
+})
+
+test('PUT /tarefas/:id dá 404 quando não existe', async () => {
+    const resposta = await request(app).put('/tarefas/999').send({ titulo: 'Qualquer', concluida: true })
+
+    expect(resposta.statusCode).toBe(404)
+    expect(resposta.body).toEqual({ erro: "Tarefa não encontrada." })
+})
