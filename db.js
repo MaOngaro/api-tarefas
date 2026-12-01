@@ -1,5 +1,6 @@
 const {DatabaseSync} = require('node:sqlite')
-const db = new DatabaseSync('tarefas.db')
+const arquivo = process.env.NODE_ENV === 'test' ? ':memory:' : 'tarefas.db'
+const db = new DatabaseSync(arquivo)
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS tarefas (
