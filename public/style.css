@@ -1,17 +1,17 @@
 :root {
-    --verde: #a5e67b;
-    --verde-claro: #DDE3A3;
-    --cinza-claro: #EDF0E7;
-    --rosa-claro: #F8C7BE;
-    --rosa-medio: #D87E9A;
-    --roxo: #744982;
+    --laranja: #EFBC75;
+    --verde-claro: #C1E1A7;
+    --esmeralda: #148D8D;
+    --azul-escuro: #0E2C40;
+    --azul-medio: #1A4A5A;
+    --branco: #F5EED2;
     --vermelho: #d80000;
     --preto: #000;
 }
 
 body {
     background-attachment: fixed;
-    background-image: linear-gradient(var(--rosa-claro), var(--rosa-medio), var(--roxo));
+    background-image: linear-gradient(var(--azul-escuro), var(--azul-medio));
     color: var(--preto);
 
     font-family: "Fira Sans", sans-serif;
@@ -21,8 +21,8 @@ body {
     max-width: 550px;
     margin: 80px auto;
     padding: 40px 35px 20px 35px;
-    background-color: var(--cinza-claro);
-    border: 3px solid var(--roxo);
+    background-color: var(--branco);
+    border: 3px solid var(--laranja);
     border-radius: 8px;
 
     position: relative;
@@ -39,13 +39,13 @@ body {
     margin-left: -25px;
     width: 50px;
     height: 50px;
-    background-color: var(--roxo);
+    background-color: var(--laranja);
     border-radius: 5px;
 }
 
 .abinha svg {
     width: 30px;
-    fill: var(--verde-claro);
+    fill: var(--azul-medio);
 }
 
 ul {
@@ -64,9 +64,9 @@ li {
 form button {
     width: 80px;
     height: 35px;
-    background-color: var(--verde-claro);
+    background-color: var(--laranja);
     border-radius: 5px;
-    border-color: var(--roxo);
+    border-color: var(--branco);
     
     font-family: inherit;
     font-size: 15px;
@@ -88,7 +88,7 @@ form button {
 }
 
 span {
-    border-bottom: 2px solid var(--roxo);
+    border-bottom: 2px solid var(--esmeralda);
     flex: 1;
 
     font-family: inherit;
@@ -101,12 +101,12 @@ input[type="checkbox"] {
     width: 25px;
     height: 25px;
     appearance: none;
-    border: 2px solid var(--roxo);
+    border: 2px solid var(--esmeralda);
     border-radius: 5px;
 }
 
 input[type="checkbox"]:checked {
-    background-color: var(--verde);
+    background-color: var(--esmeralda);
 }
 
 #campo {
@@ -118,9 +118,9 @@ input[type="checkbox"]:checked {
 }
 
 h1 {
-    font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
-    color: var(--roxo);
+    font-family: "Blinker", sans-serif;
+    font-weight: 800;
+    color: var(--azul-escuro);
     text-align: center;
     font-size: 45px;
 }

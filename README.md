@@ -63,8 +63,9 @@ Os testes cobrem as cinco rotas da API. Cada uma é conferida no caminho que dá
 
 Para rodar:
 
-bash
+``` bash
 npm test
+```
 
 Durante os testes, o projeto usa um banco SQLite em memória, que nasce vazio e some quando a execução termina. O arquivo `tarefas.db` não é tocado.
 
