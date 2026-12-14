@@ -2,7 +2,7 @@
 
 API REST de tarefas feita com Node.js e Express, acompanhada de uma interface web em HTML, CSS e JavaScript puros. O projeto cobre um CRUD completo, do servidor até a tela, com validação de dados e tratamento de erros.
 
-![Tela do Lista de Tarefas com quatro tarefas, duas delas marcadas como concluídas](docs/tela.png)
+![Tela da Lista de Tarefas com quatro tarefas, duas delas marcadas como concluídas](docs/tela.png)
 
 ## O que ele faz
 
@@ -16,7 +16,7 @@ API REST de tarefas feita com Node.js e Express, acompanhada de uma interface we
 
 - **Node.js** e **Express** no servidor
 - **HTML, CSS e JavaScript** sem framework no front-end, usando `fetch` para falar com a API
-- **Google Fonts** (Luckiest Guy e Fira Sans)
+- **Google Fonts** (Blinker e Fira Sans)
 - **SQLite** para guardar as tarefas, pelo módulo `node:sqlite` que já vem embutido no Node
 - **Jest** e **Supertest** nos testes automatizados
 
@@ -59,11 +59,11 @@ No `POST`, só o `titulo` é necessário. No `PUT`, o título continua obrigató
 
 ## Testes
 
-Os testes cobrem as cinco rotas da API. Cada uma é conferida no caminho que dá certo e na situação de erro, com 400 para título vazio e 404 para id inexistente. São nove testes no total.
+Os testes cobrem as cinco rotas da API. Todas são conferidas no caminho que dá certo, e os erros são testados onde existem: 400 para título vazio no `POST` e 404 para id inexistente no `GET /:id`, no `PUT` e no `DELETE`. São nove testes no total.
 
 Para rodar:
 
-``` bash
+```bash
 npm test
 ```
 
